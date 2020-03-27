@@ -137,7 +137,7 @@ There are several options.
         waitCompleteOn(importantTape)
 ```
 
-There is also a shorthand for starting lots of tapes and the waiting for them to finish:
+There is also a shorthand for starting lots of tapes and then waiting for them to finish:
 
 ```kotlin
         parallel( {
