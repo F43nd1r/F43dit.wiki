@@ -47,6 +47,10 @@ and you can define parts
 * `PISTON`
 * `VAN_BERLOS_WHEEL`
 
+**Note that Arm numbers are 0-indexed, which means they are 1 lower than the numbers you see in game**
+
+---
+
 `GylphType`s are
 * `BONDER`
 * `MULTI_BONDER`
@@ -60,6 +64,8 @@ and you can define parts
 * `UNIFICATION`
 * `DISPERSION`
 * `EQUILIBRIUM`
+
+---
 
 `IOType`s are
 * INPUT
