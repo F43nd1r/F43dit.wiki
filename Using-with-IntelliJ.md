@@ -39,7 +39,7 @@ In there you can edit the solution as you would in the online editor.
 
 ### 3.1. Optional: Use a base solution
 
-Drop your base solution file next to your build.gradle.kts, then use this instead of the snippet above
+Drop your base solution file next to your `build.gradle.kts`, then use this instead of the snippet above
 ```kotlin
     val base = SolutionParser.parse(FileInputStream("input.solution").asInput())
     val solution = base.toBuilder {
@@ -51,4 +51,4 @@ Drop your base solution file next to your build.gradle.kts, then use this instea
 If you use `tape` with this, it will only override the instructions of arms you mention.
 
 ### 4. Run
-Click the Green arrow next to the main function and select "Run YourFilekt"
+Click the Green arrow next to the main function and select "Run YourFilekt". Your solution will be generated next to your `build.gradle.kts`
