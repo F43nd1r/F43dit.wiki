@@ -20,17 +20,17 @@ Inside the solution block, you can set a puzzle and solution name
 ```
 and you can define parts
 ```kotlin
-    arm(ArmType.ARM6) {
-        number = 0
+    arm(ARM6) {
+        number = 1
         position = -7 to -8
         rotation = 0
         size = 1
     }
-    glyph(GlyphType.PURIFICATION) {
+    glyph(PURIFICATION) {
         position = -6 to -10
         rotation = 0
     }
-    io(IOType.INPUT) {
+    io(INPUT) {
         position = 2 to -10
         rotation = 0
     }
@@ -46,8 +46,6 @@ and you can define parts
 * `ARM6`
 * `PISTON`
 * `VAN_BERLOS_WHEEL`
-
-**Note that Arm numbers are 0-indexed, which means they are 1 lower than the numbers you see in game**
 
 ---
 
@@ -84,13 +82,13 @@ and lastly, you can define your tape:
 A tape is made of steps, which you can define like this:
 ```kotlin
         step {
-            arm(0).grab()
+            arm(1).grab()
             arm(2).drop()
         }
 ```
 Or if you want to define multiple steps for one arm:
 ```kotlin
-        sequence(0) {
+        sequence(1) {
             grab()
             rotateClockwise()
             drop()
@@ -101,7 +99,7 @@ Or if you want to define multiple steps for one arm:
 You can also combine multiple tapes:
 ```kotlin
         start {
-            sequence(0) {
+            sequence(1) {
                 grab()
                 rotateClockwise()
                 drop()
@@ -141,6 +139,16 @@ There are several options.
             }
         }
         waitCompleteOn(importantTape)
+```
+* wait until a specific tape is almost done
+
+```kotlin
+        val importantTape = start {
+            sequence(1) {
+                ...
+            }
+        }
+        waitAlmostCompleteOn(importantTape, 3)
 ```
 
 There is also a shorthand for starting lots of tapes and then waiting for them to finish:
@@ -244,7 +252,7 @@ fun Tape.doThings(isLastOutput: Boolean) {
 ## Useful kotlin features
 Hate repeating yourself? Let the script do it for you
 ```kotlin
-        sequence(0) {
+        sequence(1) {
             repeat(6) {
                 grab()
                 rotateClockwise()
