@@ -11,28 +11,28 @@ Add
 ```kotlin
 repositories {
     ...
-    maven { setUrl("https://dl.bintray.com/f43nd1r/maven") }
+    mavenCentral()
 }
 
 dependencies {
     ...
-    implementation("com.faendir.om:dsl:1.0.4")
-    kotlinScriptDef("com.faendir.om:scriptdef:1.0.1")
+    implementation("com.faendir.om:dsl:1.3.1")
 }
 ```
 
 ### 3. Create a new Kotlin File in the main sourceset
 ```kotlin
 import com.faendir.om.dsl.api.solution
-import com.faendir.om.sp.SolutionParser
-import kotlinx.io.streams.asOutput
+import com.faendir.om.parser.solution.SolutionParser
+import okio.buffer
+import okio.sink
 import java.io.FileOutputStream
 
 fun main() {
-    val solution = solution { 
+    val solution = solution {
         ...
     }
-    SolutionParser.write(solution, FileOutputStream("output.solution").asOutput())
+    SolutionParser.write(solution, FileOutputStream("output.solution").sink().buffer())
 }
 ```
 In there you can edit the solution as you would in the online editor.
@@ -41,11 +41,21 @@ In there you can edit the solution as you would in the online editor.
 
 Drop your base solution file next to your `build.gradle.kts`, then use this instead of the snippet above
 ```kotlin
-    val base = SolutionParser.parse(FileInputStream("input.solution").asInput())
+import com.faendir.om.dsl.api.toBuilder
+import com.faendir.om.parser.solution.SolutionParser
+import okio.buffer
+import okio.sink
+import okio.source
+import java.io.FileInputStream
+import java.io.FileOutputStream
+
+fun main() {
+    val base = SolutionParser.parse(FileInputStream("input.solution").source().buffer())
     val solution = base.toBuilder {
         ...
     }.build()
-    SolutionParser.write(solution, FileOutputStream("output.solution").asOutput())
+    SolutionParser.write(solution, FileOutputStream("output.solution").sink().buffer())
+}
 ```
 
 If you use `tape` with this, it will only override the instructions of arms you mention.
